@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cartaz com QR code</title>
+<style>
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--papel:#fff;--folha:#E8F1E3;--mata:#1D3B2A;--texto:#2B3A31;--mudo:#5B6A60;--fio:#D5DFD2;--tomate:#C22F1E;--zap:#13803F}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 Texto,system-ui,sans-serif;color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}h1,h2{font-family:Titulo,Georgia,serif;font-variation-settings:"opsz" 24;font-weight:500;color:var(--mata);margin:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tomate);outline-offset:3px}[hidden]{display:none!important}
+body{background:var(--folha)}.barra{padding:16px 22px;display:flex;gap:22px;align-items:center}
+.barra button{border:0;border-radius:99px;background:var(--mata);color:#fff;font-weight:600;padding:12px 22px;cursor:pointer}
+.folha{width:min(100%,720px);margin:0 auto;padding:4vh 7% 0;text-align:left}
+h1{font-size:clamp(46px,12vw,92px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.folha p{font-size:clamp(19px,3.6vw,27px);margin:18px 0 26px;max-width:26ch}
+.junto{display:flex;align-items:flex-end}.qr{background:#fff;padding:5%;width:62%;flex:none}.qr svg{display:block;width:100%;height:auto}
+.dog{flex:1;margin:0 -6% 0 2%;transform:scaleX(-1)}.dog svg{display:block;width:100%;overflow:visible}
+#end{font-size:15px!important;color:var(--mudo);overflow-wrap:anywhere;max-width:none!important}
+@media print{@page{size:A4;margin:0}.barra{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.folha{width:210mm;height:296mm;padding:22mm 18mm 0}h1{font-size:88px}.folha p{font-size:27px}*{animation:none!important}}
+</style></head><body>
+<div class="barra"><button onclick="print()">Imprimir cartaz</button><a href="painel.html" onclick="if(history.length>1){history.back();return false}">Voltar ao painel</a></div>
+<div class="folha"><h1>Peça pelo celular</h1><p>Aponte a câmera, escolha o lanche e acompanhe a sua senha no celular.</p>
+<div class="junto"><div class="qr" id="qr" role="img" aria-label="QR code do cardápio"></div><div class="dog" aria-hidden="true"><svg viewBox="-62 -118 132 118"><g class="cao" id="dog" data-pose="senta"></g></svg></div></div><p id="end"></p></div>
+<script src="qr.js"></script><script src="mascote.js"></script>
+<script>
+const u=new URL("./?"+(new URLSearchParams(location.search).get("c")?"c="+encodeURIComponent(new URLSearchParams(location.search).get("c"))+"&":"")+"local=1",location.href).href,q=qrcode(0,"M");q.addData(u);q.make();
+document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});document.getElementById("end").textContent=u;document.getElementById("dog").innerHTML=Mascote.poses;
+</script></body></html>

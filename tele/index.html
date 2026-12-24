@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Pedido em Dia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B1424">
+<style>
+:root{--asf:#0B1424;--conc:#F2F4F7;--placa:#FFB81C;--papel:#fff;--linha:#E1E6ED;--mudo:#5D6878;--azul:#2B59E8;--verde:#0E8A5F;--zap:#1FA855;--coz:#E0731A;--roxo:#6D4AE0;--sombra:0 1px 2px rgba(11,20,36,.05),0 10px 28px -14px rgba(11,20,36,.18)}
+*{box-sizing:border-box}
+body{font-family:Archivo,system-ui,sans-serif;margin:0;background:var(--conc);color:var(--asf);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+/* Topo: barra escura com a "rota" embaixo; o ponto âmbar é o entregador andando */
+.topo{background:var(--asf);color:#fff;position:relative;padding-bottom:3px}
+.topo::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px)}
+.topo::after{content:"";position:absolute;bottom:-2px;left:0;width:7px;height:7px;border-radius:50%;background:var(--placa);box-shadow:0 0 0 4px rgba(255,184,28,.22),0 0 14px var(--placa)}
+@media (prefers-reduced-motion:no-preference){.topo::after{animation:rota 9s cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes rota{to{left:calc(100% - 7px)}}}
+.topo .in{max-width:1280px;margin:0 auto;padding:14px 18px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.marca{font-stretch:125%;font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap}
+.marca i{font-style:normal;color:var(--placa)}
+.qual{color:#97A3B4;font-size:14px;flex:1;min-width:120px}
+.abas{display:flex;gap:4px;width:100%;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.abas a{color:#A9B4C3;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px 11px;border-radius:10px 10px 0 0;white-space:nowrap;transition:color .15s,background .15s}
+.abas a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.abas a[aria-current]{color:var(--asf);background:var(--conc)}
+.abas a[href*=aovivo]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2FD17A;margin-right:7px;vertical-align:2px}
+@media (prefers-reduced-motion:no-preference){.abas a[href*=aovivo]::before{animation:pulsa 1.6s ease-out infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(47,209,122,.6)}100%{box-shadow:0 0 0 7px rgba(47,209,122,0)}}}
+.box{max-width:560px;margin:0 auto;padding:26px 18px 48px}
+.largo .box{max-width:1280px}
+h1{font-stretch:118%;font-weight:800;font-size:clamp(24px,3.2vw,30px);line-height:1.1;letter-spacing:-.025em;margin:2px 0 18px}
+h2{font-stretch:110%;font-weight:700;font-size:16px;letter-spacing:-.01em;margin:24px 0 8px}
+p{margin:8px 0}
+#f{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:6px 18px 18px;box-shadow:var(--sombra)}
+label{display:block;font-weight:600;margin:16px 0 6px;font-size:14px;color:#2A3546}
+input,textarea,select{font:inherit;width:100%;padding:13px 14px;font-size:16px;border:1.5px solid var(--linha);border-radius:12px;background:#FAFBFC;color:var(--asf);transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover,textarea:hover,select:hover{border-color:#C9D1DC}
+input:focus,textarea:focus,select:focus{outline:none;background:#fff;border-color:var(--asf);box-shadow:0 0 0 4px rgba(255,184,28,.35)}
+::placeholder{color:#9AA4B2}
+:focus-visible{outline:3px solid var(--placa);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;background:var(--verde);color:#fff;transition:transform .12s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.07)}
+button:active,.zap:active,.grande:active,.mapa:active{transform:scale(.975)}
+button:disabled{opacity:.55;cursor:progress;transform:none}
+/* Botões que vêm prontos do sistema (Aceitar / Saí) */
+button[onclick^="run('aceitar'"]{background:var(--placa)!important;color:var(--asf)}
+button[onclick^="run('sair'"]{background:var(--azul)!important}
+#f button,.zap,.cinza,.grande{display:block;width:100%;margin-top:14px;padding:16px;border-radius:14px;font-size:17px;text-align:center;text-decoration:none;font-weight:700;transition:transform .12s,filter .15s,border-color .15s}
+#f #b,.grande{background:var(--asf);color:#fff;margin-top:24px;box-shadow:0 10px 24px -12px rgba(11,20,36,.6)}
+#f #b::after,.grande::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--placa);margin-left:10px;vertical-align:2px}
+.zap{background:var(--zap);color:#fff;box-shadow:0 10px 24px -14px rgba(31,168,85,.9)}.zap::before{content:"💬 "}
+.cinza{background:var(--papel)!important;color:var(--asf)!important;border:1.5px solid var(--linha)!important;box-shadow:none!important}
+.cinza::after{display:none!important}
+.cinza:hover{border-color:var(--asf)!important;filter:none}
+.dica,.m{font-size:14px;color:var(--mudo)}
+.dica{margin-top:6px}
+.e{border:1px solid var(--linha);border-left:4px solid var(--linha);border-radius:14px;padding:13px 15px;margin:10px 0;background:var(--papel);box-shadow:0 1px 2px rgba(11,20,36,.04)}
+.e button{display:block;width:100%;margin-top:12px;padding:14px;font-size:17px;border-radius:12px}
+.e .m{margin-top:6px}
+.e a{text-underline-offset:3px}
+.cod{display:inline-block;font-stretch:80%;font-weight:700;font-size:13px;letter-spacing:.08em;background:var(--asf);color:var(--placa);border-radius:7px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.tot{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:14px 18px;margin:14px 0;box-shadow:var(--sombra)}
+.tot b{font-stretch:112%;font-weight:800}
+a{color:var(--azul)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;align-items:start}
+.col{background:rgba(11,20,36,.035);border:1px solid var(--linha);border-radius:18px;padding:4px 10px 10px}
+.col h2{display:flex;align-items:center;gap:8px;margin:10px 4px;font-size:15px}
+.col h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.col h2 span{margin-left:auto;background:var(--papel);border:1px solid var(--linha);color:var(--asf);border-radius:99px;min-width:28px;text-align:center;font-size:13px;padding:1px 8px}
+.col .e{border-left-color:var(--c)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ent{display:grid;grid-template-columns:1fr 1.25fr 46px;gap:8px;align-items:center;padding:8px}
+.ent input{padding:11px 10px}.tira{background:transparent;color:var(--mudo);font-size:18px;padding:10px 0}.tira:hover{color:#B42318;background:#FDECEA}
+.mapa{display:block;margin-top:10px;padding:11px;border-radius:12px;background:#EEF2FE;color:var(--azul);font-weight:700;text-align:center;text-decoration:none;transition:transform .12s}
+.rodape{text-align:center;margin-top:28px}
+@media (max-width:480px){.abas{gap:0}.abas a{padding:9px 9px 11px;font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.novo{animation:chega 1.2s ease-out}@keyframes chega{from{box-shadow:0 0 0 4px var(--placa)}to{box-shadow:0 0 0 0 transparent}}}
+</style></head>
+<body><header class="topo" id="topo"><div class="in"><a class="marca" href="#">Pedido em Dia<i>.</i></a></div></header><main class="box" id="c">Carregando…</main>
+<script src="../api.js"></script>
+<script>
+// Telas de entrega (cópia do Tele em Dia). Os dados ficam no Apps Script (conta "E"); esta página só chama a API dele.
+const SUPORTE = 'Fale com a SM Tech no WhatsApp (55) 9144-8288.';
+const c = document.getElementById('c'), p = Object.fromEntries(new URLSearchParams(location.search));
+const api = (f, ...a) => fetch(API + '?f=' + f + '&a=' + encodeURIComponent(JSON.stringify(a)))
+  .then(r => r.json()).then(j => { if (j.erro) throw new Error(j.erro); return j.r; });
+const erro = e => { c.textContent = e.message.includes('fetch') ? 'Sem internet ou sistema fora do ar. Tente de novo. ' + SUPORTE : e.message; };
+// Botões das telas (Saí, Entreguei, Marcar pago...) chamam run('função', ...).
+function run(f, ...a) {
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  api(f, ...a).then(h => c.innerHTML = h).catch(e => { alert('Não deu certo. Tente de novo.'); document.querySelectorAll('button').forEach(b => b.disabled = false); });
+}
+// Botões "Enviar no WhatsApp": um por entregador (entrega livre vai para todos; o primeiro que aceitar leva).
+// api.whatsapp.com direto: o wa.me troca os emojis por "�".
+function zap(r, e) {
+  const cobra = Number(e.cobrar) ? `💵 Cobrar: ${brl(e.cobrar)}` + (Number(e.troco) ? ` (troco para ${brl(e.troco)})` : '') : '✅ Já está pago';
+  const txt = l => `🛵 *Nova entrega* · ${r.loja ? r.loja + ' · ' : ''}${r.cod}\n\n📍 ${e.end}\n🙋 ${e.cliente}\n${cobra}` +
+    `\n🛵 Entrega: ${brl(e.taxa)}` + (e.km ? ` (${String(e.km).replace('.', ',')} km)` : '') + (e.obs ? `\n📝 ${e.obs}` : '') +
+    `\n\nToque aqui para aceitar, quando sair e quando entregar:\n${l}`;
+  const ns = r.numeros || [{ nome: '', numero: r.numero }];
+  return (ns.length > 1 ? '<p>Avise os entregadores (o primeiro que aceitar leva):</p>' : '') + ns.map(n =>
+    `<a class="zap" target="_blank" href="https://api.whatsapp.com/send?phone=${n.numero}&text=${encodeURIComponent(txt(r.link + (n.nome ? '&ent=' + encodeURIComponent(n.nome) : '')))}">Enviar no WhatsApp${ns.length > 1 ? ' · ' + esc(n.nome) : ''}</a>`).join('');
+}
+// Barra do topo: marca, nome da loja e abas entre as telas da loja.
+function topo(aqui, ct, loja, nome) {
+  const k = loja ? '&loja=' + encodeURIComponent(loja) : '', c0 = encodeURIComponent(ct || '');
+  const abas = ct ? [['chamar', 'Chamar', loja ? '?loja=' + encodeURIComponent(loja) : ''], ['aovivo', 'Ao vivo', '?aovivo=1&ct=' + c0 + k],
+    ['acerto', 'Acerto', '?acerto=1&ct=' + c0 + k], ['equipe', 'Entregadores', loja ? '?equipe=1' + k : '']].filter(a => a[2]) : [];
+  document.getElementById('topo').innerHTML = `<div class="in"><span class="marca">Pedido em Dia<i>.</i></span><span class="qual">${esc(nome || '')}</span>` +
+    (abas.length ? `<nav class="abas">${abas.map(a => `<a href="${a[2]}"${a[0] === aqui ? ' aria-current="page"' : ''}>${a[1]}</a>`).join('')}</nav>` : '') + '</div>';
+}
+document.addEventListener('pointerdown', e => e.target.closest('button,.zap,.grande,.mapa') && navigator.vibrate && navigator.vibrate(8));
+const esc = s => String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+const brl = v => 'R$ ' + (Number(String(v).replace(',', '.')) || 0).toFixed(2).replace('.', ',');
+
+if (p.entregue) api('telaEntregue', p.entregue, p.ct, p.ent || '').then(h => c.innerHTML = h).catch(erro);
+else if (p.acerto) { // aba fica aberta na loja: atualiza sozinha a cada minuto
+  topo('acerto', p.ct, p.loja); document.title = 'Acerto do dia';
+  const ver = () => api('acerto', p.dia || '', p.ct, p.loja || '', p.ent || '')
+    .then(h => c.innerHTML = h + '<p class="m">🔄 Esta tela se atualiza sozinha a cada minuto.</p>').catch(erro);
+  ver(); setInterval(() => document.querySelector('button:disabled') || ver(), 60000);
+}
+else if (p.resumo) topo('', p.ct, p.loja), api('resumo', p.ct).then(h => c.innerHTML = h).catch(erro);
+else if (p.painel) telaPainel();
+else if (p.aovivo) telaAoVivo();
+else if (p.equipe) telaEquipe();
+else if (p.loja) api('loja', p.loja).then(telaLoja).catch(erro);
+else c.textContent = 'Link incompleto. ' + SUPORTE;
+
+// Painel do entregador: aba aberta no celular ou no computador; olha a cada 20 s e avisa (som + notificação) quando chega entrega.
+// ponytail: só avisa com a aba aberta (no celular, com a tela ligada o navegador fica mais esperto); com o navegador fechado precisaria de push (Firebase).
+function telaPainel() {
+  document.title = 'Minhas entregas'; topo('', '', '', p.ent ? 'Entregador: ' + p.ent : '');
+  const vistos = new Set(); let primeira = true, reg = null;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => reg = r).catch(() => {});
+  const bip = () => { try { const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880;
+    o.start(); o.stop(a.currentTime + 0.6); } catch (e) {} navigator.vibrate && navigator.vibrate([300, 150, 300]); };
+  const avisar = e => {
+    bip();
+    if (reg && window.Notification && Notification.permission === 'granted')
+      reg.showNotification('🛵 Nova entrega ' + e.cod, { body: e.end + (e.cobrar ? '\nCobrar ' + brl(e.cobrar) : ''), tag: e.cod,
+        requireInteraction: true, data: { url: location.href, cod: e.cod, ct: p.ct, ent: p.ent || '', api: API }, actions: [{ action: 'aceitar', title: '👍 Aceitar' }] });
+  };
+  const card = e => `<div class="e"${e.feita ? ' style="opacity:.6;border-left-color:var(--verde)"' : ` style="border-left-color:var(--${e.saiu ? 'roxo' : e.aceito ? 'azul' : 'placa'})"`}><span class="cod">${esc(e.cod)}</span><b>${brl(e.taxa)}</b>${e.loja ? ' · ' + esc(e.loja) : ''}
+    <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.end)}">${esc(e.end)}</a><br>🙋 ${esc(e.cliente)}</div>
+    <div>${e.cobrar ? '💵 Cobrar ' + brl(e.cobrar) + (e.troco ? ' (troco para ' + brl(e.troco) + ')' : '') : '✅ Já está pago'}${e.obs ? '<br>📝 ' + esc(e.obs) : ''}</div>
+    <div class="m">${e.h}</div>${e.botao}</div>`;
+  const ver = () => api('painel', p.ct, p.ent || '').then(l => {
+    l.filter(e => !e.feita && !vistos.has(e.cod)).forEach(e => { if (!primeira) avisar(e); });
+    l.forEach(e => vistos.add(e.cod)); primeira = false;
+    const ab = l.filter(e => !e.feita), ok = l.filter(e => e.feita);
+    gps(ab.some(e => e.aceito && e.ent === p.ent));
+    const pede = window.Notification && Notification.permission !== 'granted'
+      ? '<button class="cinza" onclick="Notification.requestPermission().then(()=>location.reload())">🔔 Ativar avisos de entrega nova</button>' : '';
+    c.innerHTML = `<h1>Minhas entregas</h1>${pede}` +
+      (ab.map(card).join('') || '<p>Nenhuma entrega esperando. Deixe esta tela aberta: quando chegar, toca um aviso.</p>') +
+      (ok.length ? `<h2 style="font-size:18px">Entregues hoje: ${ok.length}</h2>` + ok.map(card).join('') : '') +
+      `<p class="m" id="gpsinfo">${gpsTxt}</p><p class="m">🔄 Atualiza sozinho a cada 20 segundos.</p>`;
+  }).catch(erro);
+  window.run = (f, ...a) => { const t = document.activeElement; if (t && t.tagName === 'BUTTON') t.textContent = 'Aguarde...';
+    document.querySelectorAll('button').forEach(b => b.disabled = true); api(f, ...a).then(ver).catch(() => { alert('Não deu certo. Tente de novo.'); ver(); }); };
+  // Localização: só com entrega aceita e a tela aberta (navegador não manda GPS em segundo plano). Mantém a tela acesa.
+  let vigia = null, ultimo = 0, trava = null, gpsTxt = '';
+  const info = t => { gpsTxt = t; const g = document.getElementById('gpsinfo'); if (g) g.textContent = t; };
+  const gps = ligar => {
+    if (!p.ent || !navigator.geolocation) return;
+    if (ligar && vigia === null) {
+      vigia = navigator.geolocation.watchPosition(pos => {
+        if (Date.now() - ultimo < 30000) return; ultimo = Date.now();
+        api('local', p.ct, p.ent, pos.coords.latitude, pos.coords.longitude)
+          .then(() => info('📍 A loja está vendo sua localização (deixe esta tela aberta) · ' + new Date().toTimeString().slice(0, 5))).catch(() => {});
+      }, e => info(e.code === 1 ? '📍 Localização bloqueada: permita a localização para este site nas configurações do navegador.' : '📍 Sem sinal de GPS agora.'),
+      { enableHighAccuracy: true, maximumAge: 20000, timeout: 60000 });
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(t => trava = t).catch(() => {});
+    } else if (!ligar && vigia !== null) {
+      navigator.geolocation.clearWatch(vigia); vigia = null; info(''); if (trava) trava.release().catch(() => {}), trava = null;
+    }
+  };
+  document.addEventListener('visibilitychange', () => { if (vigia !== null && !trava && navigator.wakeLock && document.visibilityState === 'visible')
+    navigator.wakeLock.request('screen').then(t => trava = t).catch(() => {}); });
+  ver(); setInterval(() => document.querySelector('button:disabled') || ver(), 20000);
+}
+
+// Painel ao vivo da loja: todas as entregas do dia por situação, atualiza a cada 15 s e apita quando alguma muda.
+function telaAoVivo() {
+  document.title = 'Entregas ao vivo'; document.body.classList.add('largo'); topo('aovivo', p.ct, p.loja);
+  let antes = null;
+  const col = (t, l, cor) => `<section class="col" style="--c:var(--${cor})"><h2>${t} <span>${l.length}</span></h2>${l.map(e => `<div class="e"><span class="cod">${esc(e.cod)}</span><b>${esc(e.cliente)}</b> · ${brl(e.taxa)}
+    <div class="m">📍 ${esc(e.end)}<br>🛵 ${(e.ent ? esc(e.ent) : 'livre: o primeiro que aceitar')}${e.loja ? ' · ' + esc(e.loja) : ''}${e.cobrar ? '<br>💵 Cobrar ' + brl(e.cobrar) + (e.troco ? ' (troco para ' + brl(e.troco) + ')' : '') : ''}${e.obs ? '<br>📝 ' + esc(e.obs) : ''}<br>${e.h}</div>${e.local && !e.feita && e.aceito ? `<a class="mapa" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.local.split(' ')[0])}">📍 Ver entregador no mapa · ${esc(e.local.split(' ')[1] || '')}</a>` : ''}${e.cozinha ? `<button onclick="pronto('${esc(e.cod)}')">✅ Pronto, chamar entregador</button>` : ''}</div>`).join('') || '<p class="m">Nenhuma.</p>'}</section>`;
+  let ver = () => api('painel', p.ct, '').then(l => { pedidos = l;
+    const est = e => e.feita ? 4 : e.saiu ? 3 : e.aceito ? 2 : e.cozinha ? 0 : 1, agora = l.map(e => e.cod + est(e)).join();
+    if (antes !== null && agora !== antes) { try { const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 660; o.start(); o.stop(a.currentTime + 0.3); } catch (x) {} }
+    antes = agora;
+    const feitas = l.filter(e => e.feita), total = feitas.reduce((s, e) => s + e.taxa, 0), falta = feitas.filter(e => !e.pago).reduce((s, e) => s + e.taxa, 0);
+    c.innerHTML = `<h1>Entregas ao vivo</h1>
+      <div class="tot">Entregues hoje: <b>${feitas.length}</b> &nbsp; Total: <b>${brl(total)}</b> &nbsp; Falta pagar ao entregador: <b>${brl(falta)}</b></div>
+      <div id="zap"></div><div class="cols">${col('Na cozinha', l.filter(e => est(e) === 0), 'coz')}${col('Esperando entregador', l.filter(e => est(e) === 1), 'placa')}${col('Aceita, indo buscar', l.filter(e => est(e) === 2), 'azul')}${col('A caminho', l.filter(e => est(e) === 3), 'roxo')}${col('Entregues hoje', feitas.reverse(), 'verde')}</div>
+      <p class="m rodape">Atualiza sozinho a cada 15 segundos e apita quando uma entrega muda · <a href="?resumo=1&ct=${encodeURIComponent(p.ct)}${p.loja ? '&loja=' + encodeURIComponent(p.loja) : ''}">Resumo do mês</a></p>`;
+  }).catch(erro);
+  let pedidos = [];
+  window.pronto = cod => { document.querySelectorAll('button').forEach(b => b.disabled = true);
+    api('chamar', cod, p.ct).then(r => { aberto = r.cod; const e = pedidos.find(x => x.cod === cod) || {};
+      document.getElementById('zap').innerHTML = `<div class="tot"><b>✅ ${esc(cod)} pronto.</b> Avise o entregador:${zap(r, e)}<button class="cinza" onclick="aberto='';this.parentNode.remove()">Fechar</button></div>`;
+      ver(); }).catch(() => { alert('Não deu certo. Tente de novo.'); ver(); }); };
+  let aberto = ''; // não apaga os botões do WhatsApp enquanto a loja não fechar
+  const ver0 = ver; ver = () => { const z = document.getElementById('zap'), h = z ? z.innerHTML : ''; return ver0().then(() => { if (aberto) document.getElementById('zap').innerHTML = h; }); };
+  ver(); setInterval(() => document.querySelector('button:disabled') || ver(), 15000);
+}
+
+function telaLoja(l) {
+  document.title = 'Chamar entrega'; topo('chamar', l.conta, l.loja, l.nome);
+  c.innerHTML = `<h1>Chamar entrega</h1>
+<form id="f">
+  <label>Endereço completo *</label><textarea name="endereco" rows="2" required placeholder="Rua, número, bairro, referência"></textarea>
+  <label>Nome do cliente *</label><input name="cliente" required>
+  <div class="par"><div><label>Cobrar do cliente (R$)</label><input name="cobrar" inputmode="decimal" placeholder="0 se já está pago"></div>
+  <div><label>Troco para (R$)</label><input name="troco" inputmode="decimal" placeholder="se precisar"></div></div>
+  <label>Valor da entrega (R$)</label><input name="taxa" inputmode="decimal" value="${l.taxa}">
+  <div class="dica" id="dk">Calculado pela distância quando você preencher o endereço. Pode mudar se precisar.</div><input type="hidden" name="km">
+  ${l.ents.length > 1 ? `<label>Quem leva</label><select name="ent"><option value="*">🔁 Rodízio (o próximo da fila)</option><option value="">Qualquer um (o primeiro que aceitar)</option>${l.ents.map(x => `<option>${esc(x)}</option>`).join('')}</select>` : ''}
+  <label>Observação</label><input name="obs" placeholder="ex.: entregar só para o titular">
+  <button id="b">🛵 Chamar entregador agora</button>
+  <button id="bc" class="cinza" type="button">🍳 Só registrar (ainda na cozinha)</button>
+</form>`;
+  const f = document.getElementById('f'), b = document.getElementById('b'), dk = document.getElementById('dk'), guarda = 'quem' + l.loja;
+  if (f.ent) { if (localStorage[guarda] != null && [...f.ent.options].some(o => o.value === localStorage[guarda])) f.ent.value = localStorage[guarda];
+    f.ent.onchange = () => localStorage[guarda] = f.ent.value; } // lembra o jeito de chamar que a loja usa
+  f.endereco.onchange = () => {
+    dk.textContent = 'Calculando a distância...';
+    api('calcula', f.endereco.value, l.loja).then(r => {
+      if (!r) { dk.textContent = 'Não achei o endereço no mapa: confira o valor.'; return; }
+      f.taxa.value = r.taxa.toFixed(2).replace('.', ','); f.km.value = r.km;
+      dk.textContent = `${String(r.km).replace('.', ',')} km da loja · valor calculado (pode mudar)`;
+    }).catch(() => dk.textContent = 'Não consegui calcular: confira o valor.');
+  };
+  const vivo = `<p class="rodape"><a href="?aovivo=1&ct=${encodeURIComponent(l.conta)}&loja=${encodeURIComponent(l.loja)}">Ver no painel ao vivo</a></p>`;
+  document.getElementById('bc').onclick = () => f.reportValidity() && envia(true);
+  f.onsubmit = e => { e.preventDefault(); envia(false); };
+  const envia = cozinha => {
+    b.disabled = true; b.textContent = 'Registrando...';
+    const d = Object.fromEntries(new FormData(f)); d.loja = l.loja; if (cozinha) d.cozinha = 1;
+    if (d.ent === '*') { d.vez = 1; d.ent = ''; }
+    ['cobrar', 'troco', 'taxa'].forEach(k => d[k] = d[k].replace(',', '.'));
+    api('registra', d).then(r => {
+      c.innerHTML = cozinha
+        ? `<h1><span class="cod">${esc(r.cod)}</span>Pedido na cozinha</h1>${d.vez && r.numeros[0] ? `<p>🔁 Vai para <b>${esc(r.numeros[0].nome)}</b> (próximo do rodízio).</p>` : ''}<p>Quando ficar pronto, toque em <b>"Pronto, chamar entregador"</b> no painel ao vivo.</p>`
+        : `<h1><span class="cod">${esc(r.cod)}</span>Entrega registrada</h1>` + (d.vez && r.numeros[0] ? `<p>🔁 Vez de <b>${esc(r.numeros[0].nome)}</b></p>` : '') + zap(r, { end: d.endereco, cliente: d.cliente, cobrar: d.cobrar, troco: d.troco, taxa: d.taxa, km: d.km, obs: d.obs });
+      c.innerHTML += `<button class="cinza" onclick="location.reload()">Chamar outra entrega</button>` + vivo;
+    }).catch(() => { b.disabled = false; b.textContent = '🛵 Chamar entregador agora'; alert('Não deu certo. Tente de novo.'); });
+  };
+}
+
+// Cadastro de entregadores da loja: nome + WhatsApp. Depois de salvar, manda a cada um o link do painel dele.
+function telaEquipe() {
+  document.title = 'Meus entregadores';
+  const linha = (e = {}) => `<div class="e ent"><input placeholder="Nome" aria-label="Nome" value="${esc(e.nome || '')}" maxlength="30">
+    <input placeholder="WhatsApp com DDD" aria-label="WhatsApp com DDD" inputmode="tel" value="${esc(e.numero ? e.numero.replace(/^55/, '') : '')}">
+    <button type="button" class="tira" aria-label="Tirar da lista" title="Tirar da lista" onclick="this.parentNode.remove()">✕</button></div>`;
+  api('equipe', p.loja).then(q => { topo('equipe', q.conta, p.loja, q.nome);
+    const painel = e => `${location.origin}${location.pathname}?painel=1&ct=${q.conta}&ent=${encodeURIComponent(e.nome)}`;
+    c.innerHTML = `<h1>Entregadores</h1><p class="m">Nome e WhatsApp de cada um. Com mais de um, na hora de chamar você escolhe: rodízio, o primeiro que aceitar ou um entregador da lista.</p>
+      <div id="ls">${(q.ents.length ? q.ents : [{}]).map(linha).join('')}</div>
+      <button type="button" class="cinza" id="mais">➕ Adicionar entregador</button><button class="grande" id="sv">Salvar entregadores</button>
+      <div id="ok"></div>`;
+    document.getElementById('mais').onclick = () => document.getElementById('ls').insertAdjacentHTML('beforeend', linha());
+    const sv = document.getElementById('sv');
+    sv.onclick = () => {
+      const lista = [...document.querySelectorAll('#ls .e')].map(d => { const i = d.querySelectorAll('input'); return { nome: i[0].value, numero: i[1].value }; })
+        .filter(x => x.nome.trim() || x.numero.trim());
+      sv.disabled = true; sv.textContent = 'Salvando...';
+      api('salvarEquipe', p.loja, lista).then(ents => {
+        sv.disabled = false; sv.textContent = 'Salvar entregadores';
+        document.getElementById('ok').innerHTML = `<div class="tot"><b>✅ Salvo.</b> Mande a cada entregador o link do painel dele (se mudou o nome, mande de novo):` +
+          ents.map(e => `<a class="zap" target="_blank" href="https://api.whatsapp.com/send?phone=${e.numero}&text=${encodeURIComponent(`Olá ${e.nome}! Este é o seu painel de entregas${q.nome ? ' da ' + q.nome : ''}. Deixe aberto no celular: as entregas novas aparecem aqui, com os botões de aceitar, saí e entreguei.
+${painel(e)}`)}">Enviar link · ${esc(e.nome)}</a>`).join('') + '</div>';
+      }).catch(e => { sv.disabled = false; sv.textContent = 'Salvar entregadores'; alert(e.message.includes('fetch') ? 'Não deu certo. Tente de novo.' : e.message); });
+    };
+  }).catch(erro);
+}
+</script></body></html>
