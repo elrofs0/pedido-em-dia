@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardápio</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#C9261B">
-<link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="titulo.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Titulo;src:url(titulo.woff2?v=2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--papel:#fff;--folha:#FFF1C9;--mata:#2A1410;--texto:#3A2620;--mudo:#6E5A51;--fio:#EBDDD0;--tomate:#C9261B;--sol:#FFCB3D;--zap:#13803F}
 *{box-sizing:border-box}
@@ -148,7 +148,7 @@ const CARDAPIO = [
   <p class="opcoes"><a class="x" id="denovo" target="_blank">Abrir o WhatsApp de novo</a><button class="x" id="novo">Fazer outro pedido</button></p>
 </dialog>
 <script src="api.js"></script><script src="dados.js"></script>
-<script>if(LOJA.mascote)document.write('<script src="mascote.js"><\/script>')</script>
+<script>if(LOJA.mascote)document.write('<script src="mascote.js?v=2"><\/script>')</script>
 <script>document.querySelector(".monta").innerHTML=typeof Mascote==="undefined"?"":Mascote.xis()</script>
 <script>
 (async()=>{
@@ -179,7 +179,7 @@ CARDAPIO.forEach((c,i)=>{
     b.setAttribute("aria-label","Adicionar "+p.nome);b.onclick=()=>{muda(id,1);pula(b);mascote?.item(c.categoria)};botoes[id]=b;
     d.append(t);$("lista").append(d)})
 });
-$("lista").append(el("footer","","Cardápio feito pela SM Tech"+(LOJA.demonstracao?". Fotos ilustrativas, Wikimedia Commons: atramos (CC BY 2.0, xis), Horacio Cambeiro (CC BY-SA 3.0, batata), Cabeza2000 (CC BY-SA 4.0, refrigerante) e Jiafei Slay Queen (CC0, água). Imagens recortadas.":"")));
+$("lista").append(el("footer","","Cardápio feito pela SM Tech"+(LOJA.demonstracao?". Fotos ilustrativas, Wikimedia Commons: atramos (CC BY 2.0, xis), Horacio Cambeiro (CC BY-SA 3.0, batata), Cabeza2000 (CC BY-SA 4.0, refrigerante) e Jiafei Slay Queen (CC0, água). Imagens recortadas. Latido: Amada44 (CC BY-SA 3.0).":"")));
 const sub=()=>[...cart].reduce((s,[i,x])=>s+todos[i].preco*x.q,0), taxa=()=>f.modo.value==="entrega"?LOJA.taxaEntrega:0;
 function muda(i,n){const x=cart.get(i)||{q:0,obs:""};x.q+=n;x.q>0?cart.set(i,x):cart.delete(i);tela()}
 function total(){$("tot").replaceChildren(el("span","",taxa()?`Total com entrega de ${br(taxa())}`:Dados.real&&f.modo.value==="entrega"?"Total sem a entrega":"Total"),el("b","",br(sub()+taxa())))}

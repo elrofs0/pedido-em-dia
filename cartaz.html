@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cartaz com QR code</title>
 <style>
-@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Titulo;src:url(titulo.woff2?v=2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--papel:#fff;--folha:#FFF1C9;--mata:#2A1410;--texto:#3A2620;--mudo:#6E5A51;--fio:#EBDDD0;--tomate:#C9261B;--sol:#FFCB3D;--zap:#13803F}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ h1{color:var(--tomate);font-size:clamp(46px,12vw,92px);line-height:.98;letter-sp
 <div class="barra"><button onclick="print()">Imprimir cartaz</button><a href="painel.html" onclick="if(history.length>1){history.back();return false}">Voltar ao painel</a></div>
 <div class="folha"><h1>Peça pelo celular</h1><p>Aponte a câmera, escolha o lanche e acompanhe a sua senha no celular.</p>
 <div class="junto"><div class="qr" id="qr" role="img" aria-label="QR code do cardápio"></div><div class="dog" aria-hidden="true"><svg viewBox="-62 -196 136 198"><g class="cao" id="dog" data-pose="senta"></g></svg></div></div><p id="end"></p></div>
-<script src="qr.js"></script><script src="mascote.js"></script>
+<script src="qr.js"></script><script src="mascote.js?v=2"></script>
 <script>
 const u=new URL("./?"+(new URLSearchParams(location.search).get("c")?"c="+encodeURIComponent(new URLSearchParams(location.search).get("c"))+"&":"")+"local=1",location.href).href,q=qrcode(0,"M");q.addData(u);q.make();
 document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});document.getElementById("end").textContent=u;document.getElementById("dog").innerHTML=Mascote.poses;

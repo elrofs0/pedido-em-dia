@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#C9261B">
 <title>Acompanhar pedido</title>
 <style>
-@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Titulo;src:url(titulo.woff2?v=2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--papel:#fff;--folha:#FFF1C9;--mata:#2A1410;--texto:#3A2620;--mudo:#6E5A51;--fio:#EBDDD0;--tomate:#C9261B;--sol:#FFCB3D;--zap:#13803F}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ li button{all:unset;cursor:pointer}li button:focus-visible{outline:3px solid var
 <header><div class="dentro"><b id="senha" hidden></b><p id="loja"></p><h1 id="tit" aria-live="polite">Buscando seu pedido</h1></div>
 <div class="palco" id="palco" aria-hidden="true"><svg viewBox="0 -20 620 280"></svg><div class="balao"></div></div></header>
 <main class="dentro" style="padding:0"><div class="dentro"><button id="som"></button></div><ol id="passos"></ol><p id="nota" class="dentro"></p></main>
-<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js"></script><script src="som.js"></script>
+<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js?v=2"></script><script src="som.js?v=2"></script>
 <script>
 const $=i=>document.getElementById(i), q=new URLSearchParams(location.search), demo=q.has("demo"), cod=q.get("p");
 const ETAPAS=[

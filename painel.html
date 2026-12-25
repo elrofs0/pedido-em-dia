@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Painel de pedidos</title>
 <style>
-@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Titulo;src:url(titulo.woff2?v=2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--papel:#fff;--folha:#FFF1C9;--mata:#2A1410;--texto:#3A2620;--mudo:#6E5A51;--fio:#EBDDD0;--tomate:#C9261B;--sol:#FFCB3D;--zap:#13803F}
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--tomate);outline-off
 <div id="chama" hidden></div>
 <nav class="abas" id="abas" aria-label="Situação"></nav>
 <main class="cols" id="cols"></main></div>
-<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js"></script><script src="som.js"></script>
+<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js?v=2"></script><script src="som.js?v=2"></script>
 <script>
 const $=i=>document.getElementById(i), br=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
