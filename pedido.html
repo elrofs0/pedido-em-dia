@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#E8F1E3">
+<meta name="theme-color" content="#C9261B">
 <title>Acompanhar pedido</title>
 <style>
 @font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--papel:#fff;--folha:#E8F1E3;--mata:#1D3B2A;--texto:#2B3A31;--mudo:#5B6A60;--fio:#D5DFD2;--tomate:#C22F1E;--zap:#13803F}
+:root{--papel:#fff;--folha:#FFF1C9;--mata:#2A1410;--texto:#3A2620;--mudo:#6E5A51;--fio:#EBDDD0;--tomate:#C9261B;--sol:#FFCB3D;--zap:#13803F}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.5 Texto,system-ui,sans-serif;color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased}
 #demo{background:var(--mata);color:#fff;text-align:center;font-size:14px;padding:7px 12px}
-header{background:var(--folha);overflow:hidden}
+header{background:var(--sol);overflow:hidden}
 .dentro{max-width:620px;margin:0 auto;padding:0 24px}
 header .dentro{padding-top:32px}
-#senha{float:right;margin:-4px 0 0 18px;font:500 84px/1 Titulo,Georgia,serif;font-variation-settings:"opsz" 24;color:var(--tomate)}
-#loja{margin:0;color:var(--mudo)}
-h1{font:500 clamp(40px,11.5vw,60px)/1 Titulo,Georgia,serif;font-variation-settings:"opsz" 24;letter-spacing:-.02em;color:var(--mata);margin:6px 0 0;min-height:2em;text-wrap:balance}
+#senha{float:right;margin:-4px 0 0 18px;font:500 84px/1 Titulo,cursive;color:var(--tomate)}
+#loja{margin:0;color:var(--mata)}
+h1{font:500 clamp(40px,11.5vw,60px)/1 Titulo,cursive;letter-spacing:-.02em;color:var(--mata);margin:6px 0 0;min-height:2em;text-wrap:balance}
 .palco{position:relative;max-width:620px;margin:34px auto 0}
 .palco svg{display:block;width:100%;overflow:visible}
 .balao{left:46%!important;bottom:80%}
@@ -27,11 +27,12 @@ h1{font:500 clamp(40px,11.5vw,60px)/1 Titulo,Georgia,serif;font-variation-settin
 .et{display:none}[data-e="0"] .e0,[data-e="1"] .e1,[data-e="2"] .e2,[data-e="3"] .e3,[data-e="4"] .e4{display:inline}
 ol{list-style:none;margin:0;padding:26px 24px 10px}
 li{position:relative;padding:0 0 26px 40px;color:var(--mudo)}
-li::before{content:"";position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid #A9B8AB;background:var(--papel);z-index:1}
-li:not(:last-child)::after{content:"";position:absolute;left:11px;top:14px;bottom:-8px;width:2px;background:#D5DFD2}
+li::before{content:"";position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid #C9B5A8;background:var(--papel);z-index:1}
+li:not(:last-child)::after{content:"";position:absolute;left:11px;top:14px;bottom:-8px;width:2px;background:#EBDDD0}
 li.foi,li.agora{color:var(--mata)}li.foi::before{background:var(--mata);border-color:var(--mata)}li.foi::after{background:var(--mata)!important}
-li.agora{font-weight:600}li.agora::before{background:var(--tomate);border-color:var(--tomate);box-shadow:0 0 0 5px #F6DAD5}
+li.agora{font-weight:600}li.agora::before{background:var(--tomate);border-color:var(--tomate);box-shadow:0 0 0 5px #FBD9D3}
 li button{all:unset;cursor:pointer}li button:focus-visible{outline:3px solid var(--tomate);outline-offset:4px}
+#som{font:inherit;font-weight:700;width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:var(--mata);color:#fff;cursor:pointer}#som[aria-pressed=true]{background:var(--folha);color:var(--mata)}#som:focus-visible{outline:3px solid var(--tomate);outline-offset:3px}
 #nota{color:var(--mudo);font-size:15px;margin:0 0 40px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){
@@ -45,17 +46,9 @@ li button{all:unset;cursor:pointer}li button:focus-visible{outline:3px solid var
 <body>
 <div id="demo" hidden>Demonstração: toque nas etapas para ver cada uma</div>
 <header><div class="dentro"><b id="senha" hidden></b><p id="loja"></p><h1 id="tit" aria-live="polite">Buscando seu pedido</h1></div>
-<div class="palco" id="palco" aria-hidden="true"><svg viewBox="0 0 620 260"></svg><div class="balao"></div></div></header>
-<main class="dentro" style="padding:0"><ol id="passos"></ol><p id="nota" class="dentro"></p></main>
-<svg hidden aria-hidden="true"><g id="xis"><g class="camada" style="--n:0"><path d="M48 214h304c0 26-20 36-46 36H94c-26 0-46-10-46-36z" fill="#D9954B"/><path d="M48 214h304v9H48z" fill="#F3CF95"/></g>
-<g class="camada" style="--n:1"><rect x="42" y="188" width="316" height="28" rx="14" fill="#6B3A25"/><path d="M70 199h52M150 206h70M250 198h64" stroke="#8C5236" stroke-width="4" stroke-linecap="round"/></g>
-<g class="camada" style="--n:2"><path d="M46 176h308l-34 14-26 24-30-24H150l-22 16-24-16z" fill="#F5B82E"/></g>
-<g class="camada" style="--n:3"><path d="M58 168c20-14 60-6 84-10 40-8 84-6 118 0 30 5 62-2 82 10 6 12-20 14-60 12-60-3-120 4-168 0-34-2-62 0-56-12z" fill="#fff" stroke="#E3E7DE" stroke-width="2"/><ellipse cx="206" cy="160" rx="38" ry="13" fill="#F59A1B"/></g>
-<g class="camada" style="--n:4"><rect x="58" y="136" width="130" height="17" rx="8" fill="#CB3824"/><rect x="204" y="136" width="136" height="17" rx="8" fill="#CB3824"/><path d="M76 144h94M222 144h100" stroke="#EA7A66" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12"/></g>
-<g class="camada" style="--n:5"><path d="M36 128c16-16 30 6 48-4s30 8 48-2 32 8 50-2 32 8 50-2 32 8 50-2 32 8 48 0 28-8 36 10c-6 20-26 6-42 14s-30-8-48 0-32-8-50 0-32-8-50 0-32-8-50 0-30-6-46 0-40 6-44-12z" fill="#5E9E45"/></g>
-<g class="camada" style="--n:6"><path d="M46 122C46 58 116 30 200 30s154 28 154 92z" fill="#D9954B"/><path d="M84 88c18-26 52-38 92-41" fill="none" stroke="#F0BD7C" stroke-width="7" stroke-linecap="round"/><g fill="#F8E2B8"><ellipse cx="214" cy="54" rx="7" ry="4"/><ellipse cx="258" cy="66" rx="7" ry="4" transform="rotate(20 258 66)"/><ellipse cx="236" cy="84" rx="7" ry="4"/><ellipse cx="296" cy="90" rx="7" ry="4" transform="rotate(30 296 90)"/><ellipse cx="178" cy="76" rx="7" ry="4"/></g></g>
-</g></svg>
-<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js"></script>
+<div class="palco" id="palco" aria-hidden="true"><svg viewBox="0 -20 620 280"></svg><div class="balao"></div></div></header>
+<main class="dentro" style="padding:0"><div class="dentro"><button id="som"></button></div><ol id="passos"></ol><p id="nota" class="dentro"></p></main>
+<script src="api.js"></script><script src="dados.js"></script><script src="mascote.js"></script><script src="som.js"></script>
 <script>
 const $=i=>document.getElementById(i), q=new URLSearchParams(location.search), demo=q.has("demo"), cod=q.get("p");
 const ETAPAS=[
@@ -68,31 +61,32 @@ const ETAPAS=[
 const NOLOCAL=[["Na fila","Você está na fila","Fica por perto!"],["Preparando","Seu lanche está na chapa","Que cheiro bom..."],["Pronto","Pronto! Pode buscar","É o nosso! Corre!"]];
 let etapas=ETAPAS;
 const cao=(pose,x,y,c="",e=1)=>`<g transform="translate(${x} ${y}) scale(${e})"><g class="cao ${c}" data-pose="${pose}">${Mascote.poses}</g></g>`;
-const xis=(x,y,e)=>`<g transform="translate(${x} ${y}) scale(${e})">${$("xis").innerHTML}</g>`;
+const xis=(x,y,e)=>`<g transform="translate(${x} ${y}) scale(${e})">${Mascote.xis()}</g>`;
 const moto=(x,y,e,c="")=>`<g transform="translate(${x} ${y}) scale(${e})"><g class="moto ${c}"><svg width="260" height="166" viewBox="0 0 260 166" style="width:260px;overflow:visible">${Mascote.moto.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></g></g>`;
 const casa=(x,h,c,t)=>`<path d="M${x} 214v-${h}l44-32 44 32v${h}z" fill="${c}"/><path d="M${x-7} ${218-h}l51-37 51 37" fill="none" stroke="${t}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><rect x="${x+34}" y="176" width="22" height="38" fill="${t}"/>`;
-const arvore=(x,r)=>`<path d="M${x} 214v-60" stroke="#8C6A4A" stroke-width="8"/><circle cx="${x}" cy="${150-r/3}" r="${r}" fill="#A9CD98"/>`;
+const arvore=(x,r)=>`<path d="M${x} 214v-60" stroke="#8C6A4A" stroke-width="8"/><circle cx="${x}" cy="${150-r/3}" r="${r}" fill="#7FB35C"/>`;
 const quadra=d=>`<g transform="translate(${d} 0)">${casa(20,70,"#F6E3C3","#C98B5A")}${arvore(160,34)}${casa(220,92,"#CFE0EA","#7D9BAD")}${arvore(366,26)}${arvore(412,38)}${casa(478,64,"#F3D2CB","#B96A5B")}</g>`;
-const chao='<path d="M-600 252h1820" stroke="#1D3B2A" stroke-width="3" opacity=".25"/>';
+const chao='<path d="M-600 252h1820" stroke="#2A1410" stroke-width="3" opacity=".25"/>';
 $("palco").firstChild.innerHTML=
- `<g class="et e0">${chao}${cao("senta",300,251,"",1.25)}</g>`+
- `<g class="et e1">${chao}${xis(250,96,.62)}${cao("em-pe",150,251,"cheira",1.15)}</g>`+
+ `<g class="et e0">${chao}${cao("senta",300,251,"acena",1.15)}</g>`+
+ `<g class="et e1">${chao}${xis(250,96,.62)}${cao("em-pe",150,251,"cheira",1.1)}</g>`+
  `<g class="et e2">${chao}${xis(-20,190,.24)}${cao("em-pe",170,251,"anda",1.1)}</g>`+
- `<g class="et e3"><g class="rua">${quadra(0)}${quadra(620)}${quadra(-620)}${quadra(1240)}</g><rect x="-600" y="214" width="1820" height="60" fill="#5B6A60"/><g class="faixa"><path d="M-600 240h1900" stroke="#fff" stroke-width="4" stroke-dasharray="34 26" opacity=".8"/></g>${moto(160,54,1.12,"vai")}</g>`+
- `<g class="et e4">${chao}${xis(290,138,.44)}${cao("senta",210,251,"",1.25)}</g>`;
+ `<g class="et e3"><g class="rua">${quadra(0)}${quadra(620)}${quadra(-620)}${quadra(1240)}</g><rect x="-600" y="214" width="1820" height="60" fill="#5A4A44"/><g class="faixa"><path d="M-600 240h1900" stroke="#fff" stroke-width="4" stroke-dasharray="34 26" opacity=".8"/></g>${moto(160,54,1.12,"vai")}</g>`+
+ `<g class="et e4">${chao}${xis(290,138,.44)}${cao("senta",200,251,"feliz",1.15)}</g>`;
 let atual=-1,relogio,simula=false,fim=false;
 function mostra(n){
-  if(n===atual)return;atual=n;$("palco").dataset.e=etapas!==ETAPAS&&n===2?4:n;$("tit").textContent=etapas[n][1];
+  if(n===atual)return;if(atual>=0&&n>atual)Som.avisa(etapas[n][1]);atual=n;$("palco").dataset.e=etapas!==ETAPAS&&n===2?4:n;$("tit").textContent=etapas[n][1];
   const b=$("palco").lastChild;b.classList.remove("on");setTimeout(()=>{b.textContent=etapas[n][2];b.classList.add("on")},700);
   $("passos").replaceChildren(...etapas.map((e,i)=>{const l=document.createElement("li");l.className=i<n||n===etapas.length-1?"foi":i===n?"agora":"";if(i===n)l.setAttribute("aria-current","step");
     if(simula){const t=document.createElement("button");t.textContent=e[0];t.onclick=()=>{clearInterval(relogio);mostra(i);$("passos").children[i].firstChild.focus()};l.append(t)}else l.textContent=e[0];return l}));
 }
-const falhou=t=>{$("tit").textContent="Não encontramos este pedido";$("nota").textContent=t};
+Som.botao($("som"),"Me avise latindo","Parar de latir");
+const falhou=t=>{$("som").hidden=true;$("tit").textContent="Não encontramos este pedido";$("nota").textContent=t};
 async function real(){ // segue o que o painel marcar
   const p=await Dados.um(cod);if(!p)return false;fim=p.etapa===4||p.etapa===9;
   if(p.modo!=="entrega")etapas=p.modo==="local"?NOLOCAL:NOLOCAL.map((e,i)=>i?e:["Na fila","Seu pedido está na fila","Já avisei a loja!"]);
   $("loja").textContent=`${p.loja}, senha ${p.n}`;$("senha").textContent=p.n;$("senha").hidden=p.modo==="entrega";
-  if(p.etapa===9){$("demo").hidden=!demo;$("tit").textContent="Este pedido foi cancelado";$("palco").hidden=$("passos").hidden=true;$("nota").textContent="Fale com a loja para saber o motivo.";return true}
+  if(p.etapa===9){$("demo").hidden=!demo;$("tit").textContent="Este pedido foi cancelado";$("palco").hidden=$("passos").hidden=$("som").hidden=true;$("nota").textContent="Fale com a loja para saber o motivo.";return true}
   const antes=atual;mostra(Math.min(p.etapa,etapas.length-1));
   $("nota").textContent=p.etapa===1?"Deixe esta página aberta para saber quando ficar pronto.":!p.etapa?(p.frente?`${p.frente} ${p.frente>1?"pedidos":"pedido"} na sua frente. Deixe esta página aberta.`:"Você é o próximo. Deixe esta página aberta."):p.etapa===4&&p.modo!=="entrega"?"Pedido retirado. Bom apetite!":p.etapa===2&&p.modo!=="entrega"?`Mostre a senha ${p.n} para retirar.`:"";
   if(antes>=0&&antes<2&&atual===2&&navigator.vibrate)navigator.vibrate([300,120,300,120,300]);
